@@ -21,7 +21,7 @@ def ioda_viirs(xmlFile, expdir):
 
     dcTaskEnv['KEEPDATA'] = get_cascade_env(f"KEEPDATA_{task_id}".upper()).upper()
     # dependencies
-    fpath = f'{OBSPATH_VIIRS}/@Y@m@d/JRR-AOD_v3r2_*.nc'
+    fpath = f'{OBSPATH_VIIRS}/@Y@m@d/JRR-AOD_v3r2_*_s@Y@m@d@H*.nc'
     timedep = ""
     realtime = os.getenv("REALTIME", "false")
     if realtime.upper() == "TRUE":
@@ -31,7 +31,7 @@ def ioda_viirs(xmlFile, expdir):
     dependencies = f'''
   <dependency>
   <and>{timedep}
-    <datadep age="00:02:00"><cyclestr>{fpath}</cyclestr></datadep>
+    <datadep age="00:02:00"><cyclestr offset="-01:00:00">{fpath}</cyclestr></datadep>
   </and>
   </dependency>'''
     #
