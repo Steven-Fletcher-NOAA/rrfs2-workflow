@@ -16,8 +16,8 @@ def ioda_viirs(xmlFile, expdir):
         'REFERENCE_TIME': '@Y-@m-@dT@H:00:00Z',
         'YAML_GEN_METHOD': os.getenv('YAML_GEN_METHOD', '1'),
         'OBSPATH_VIIRS': f'{OBSPATH_VIIRS}',
-        'AOD_VIIRS_THIN': os.getenv('AOD_VIIRS_THIN')
-    }
+        'AOD_VIIRS_THIN': os.getenv('AOD_VIIRS_THIN', '0.96' if '12km' in os.getenv('MESH_NAME', '') else '0.75')
+        }
 
     dcTaskEnv['KEEPDATA'] = get_cascade_env(f"KEEPDATA_{task_id}".upper()).upper()
     # dependencies
